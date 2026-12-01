@@ -1,0 +1,233 @@
+template: esphome-native
+products:
+  - brand: ESPHome
+    description:
+      en: Native API
+      de: Native API
+group: generic
+requirements:
+  description:
+    en: Select numeric sensors exposed by the ESPHome Native API. Phase groups require
+      all three sensors. Power must be signed net power.
+    de: Numerische Sensoren der ESPHome Native API auswählen. Phasengruppen benötigen
+      alle drei Sensoren. Leistung muss vorzeichenbehaftete Nettoleistung sein.
+preserveparamorder: true
+params:
+  - name: usage
+    choice:
+      - grid
+      - pv
+      - battery
+      - aux
+      - charge
+  - name: host
+  - name: port
+    default: 6053
+  - name: encryptionKey
+    description:
+      en: API encryption key
+      de: API-Verschlüsselungsschlüssel
+    mask: true
+  - name: power
+    example: Net Power
+    description:
+      de: Nettoleistung
+      en: Net power
+    required: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=W
+  - name: timeout
+    default: 30s
+  - name: energytimeout
+    type: duration
+    default: 2m
+    advanced: true
+    description:
+      en: Energy reading timeout
+      de: Zeitüberschreitung für Energiewerte
+    help:
+      en: Maximum age of import and export energy readings. Set this above the reporting interval of the energy sensors.
+      de: Höchstalter der Bezugs- und Einspeisewerte. Länger als das Meldeintervall der Energiesensoren einstellen.
+  - name: invert
+    type: bool
+    default: false
+    description:
+      en: Reverse power sign
+      de: Leistungsvorzeichen umkehren
+  - name: energy
+    description:
+      de: Energiezählerstand
+      en: Energy meter reading
+    help:
+      en: Cumulative energy, for example grid import, PV generation, or battery discharge.
+      de: Kumulierte Energie, z. B. Netzbezug, PV-Erzeugung oder Batterieentladung.
+    advanced: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=kWh
+  - name: returnEnergy
+    description:
+      de: Energiezählerstand in Gegenrichtung
+      en: Reverse energy meter reading
+    help:
+      en: Cumulative energy in the opposite direction, for example grid export or battery charge.
+      de: Kumulierte Energie in Gegenrichtung, z. B. Netzeinspeisung oder Batterieladung.
+    advanced: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=kWh
+  - name: currentL1
+    description:
+      de: L1 Stromstärke
+      en: L1 current
+    advanced: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=A
+  - name: currentL2
+    description:
+      de: L2 Stromstärke
+      en: L2 current
+    advanced: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=A
+  - name: currentL3
+    description:
+      de: L3 Stromstärke
+      en: L3 current
+    advanced: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=A
+  - name: powerL1
+    description:
+      de: L1 Leistung
+      en: L1 power
+    advanced: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=W
+  - name: powerL2
+    description:
+      de: L2 Leistung
+      en: L2 power
+    advanced: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=W
+  - name: powerL3
+    description:
+      de: L3 Leistung
+      en: L3 power
+    advanced: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=W
+  - name: voltageL1
+    description:
+      de: L1 Spannung
+      en: L1 voltage
+    advanced: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=V
+  - name: voltageL2
+    description:
+      de: L2 Spannung
+      en: L2 voltage
+    advanced: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=V
+  - name: voltageL3
+    description:
+      de: L3 Spannung
+      en: L3 voltage
+    advanced: true
+    service: esphome/entities?host={host}&port={port}&key={encryptionKey}&deviceId={deviceId}&unit=V
+render: |
+  type: custom
+  power:
+    source: esphome
+    host: {{ .host | quote }}
+    port: {{ .port }}
+    encryptionkey: {{ .encryptionKey | quote }}
+    timeout: {{ .timeout }}
+    sensor: {{ .power | quote }}
+    unit: W
+    invert: {{ .invert }}
+  {{- if .energy }}
+  energy:
+    source: esphome
+    host: {{ .host | quote }}
+    port: {{ .port }}
+    encryptionkey: {{ .encryptionKey | quote }}
+    timeout: {{ .energytimeout }}
+    sensor: {{ .energy | quote }}
+    unit: kWh
+  {{- end }}
+  {{- if .returnEnergy }}
+  returnenergy:
+    source: esphome
+    host: {{ .host | quote }}
+    port: {{ .port }}
+    encryptionkey: {{ .encryptionKey | quote }}
+    timeout: {{ .energytimeout }}
+    sensor: {{ .returnEnergy | quote }}
+    unit: kWh
+  {{- end }}
+  {{- if or .currentL1 .currentL2 .currentL3 }}
+  currents:
+    - source: esphome
+      host: {{ .host | quote }}
+      port: {{ .port }}
+      encryptionkey: {{ .encryptionKey | quote }}
+      timeout: {{ .timeout }}
+      sensor: {{ .currentL1 | quote }}
+      unit: A
+    - source: esphome
+      host: {{ .host | quote }}
+      port: {{ .port }}
+      encryptionkey: {{ .encryptionKey | quote }}
+      timeout: {{ .timeout }}
+      sensor: {{ .currentL2 | quote }}
+      unit: A
+    - source: esphome
+      host: {{ .host | quote }}
+      port: {{ .port }}
+      encryptionkey: {{ .encryptionKey | quote }}
+      timeout: {{ .timeout }}
+      sensor: {{ .currentL3 | quote }}
+      unit: A
+  {{- end }}
+  {{- if or .powerL1 .powerL2 .powerL3 }}
+  powers:
+    - source: esphome
+      host: {{ .host | quote }}
+      port: {{ .port }}
+      encryptionkey: {{ .encryptionKey | quote }}
+      timeout: {{ .timeout }}
+      sensor: {{ .powerL1 | quote }}
+      unit: W
+      invert: {{ .invert }}
+    - source: esphome
+      host: {{ .host | quote }}
+      port: {{ .port }}
+      encryptionkey: {{ .encryptionKey | quote }}
+      timeout: {{ .timeout }}
+      sensor: {{ .powerL2 | quote }}
+      unit: W
+      invert: {{ .invert }}
+    - source: esphome
+      host: {{ .host | quote }}
+      port: {{ .port }}
+      encryptionkey: {{ .encryptionKey | quote }}
+      timeout: {{ .timeout }}
+      sensor: {{ .powerL3 | quote }}
+      unit: W
+      invert: {{ .invert }}
+  {{- end }}
+  {{- if or .voltageL1 .voltageL2 .voltageL3 }}
+  voltages:
+    - source: esphome
+      host: {{ .host | quote }}
+      port: {{ .port }}
+      encryptionkey: {{ .encryptionKey | quote }}
+      timeout: {{ .timeout }}
+      sensor: {{ .voltageL1 | quote }}
+      unit: V
+    - source: esphome
+      host: {{ .host | quote }}
+      port: {{ .port }}
+      encryptionkey: {{ .encryptionKey | quote }}
+      timeout: {{ .timeout }}
+      sensor: {{ .voltageL2 | quote }}
+      unit: V
+    - source: esphome
+      host: {{ .host | quote }}
+      port: {{ .port }}
+      encryptionkey: {{ .encryptionKey | quote }}
+      timeout: {{ .timeout }}
+      sensor: {{ .voltageL3 | quote }}
+      unit: V
+  {{- end }}

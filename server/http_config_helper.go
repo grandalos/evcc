@@ -26,7 +26,7 @@ import (
 
 const (
 	typeTemplate = "template" // typeTemplate is the updatable configuration type
-	masked       = "***"      // masked indicates a masked config parameter value
+	masked       = config.MaskedValue
 )
 
 var (

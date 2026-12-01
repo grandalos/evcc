@@ -239,6 +239,9 @@ auth:
 ## `params`
 
 `params` describes the set of parameters the user needs to provide a value for.
+Required parameters normally appear first. Set `preserveparamorder: true` at the
+template level to keep the declared order, for example when an optional credential
+must appear before a required field whose suggestions depend on it.
 
 ## `preset`
 
@@ -372,7 +375,7 @@ auth:
 
 **Format**: `service-name/endpoint` or `service-name/endpoint?param1={param1}&param2={param2}`
 
-Parameters from other params can be referenced using `{param-name}` syntax, which will be replaced with the user's input for that parameter. `{template}` is the name of the selected template. The endpoint is only called once all referenced required parameters have a value. Referenced optional parameters, e.g. `user` or `password`, are replaced with an empty string while empty, so the service must handle missing values. The endpoint is called every time a referenced parameter value changes.
+Parameters from other params can be referenced using `{param-name}` syntax, which will be replaced with the user's input for that parameter. `{template}` is the name of the selected template. `{deviceId}` is the saved device ID, or `0` when adding a device. The endpoint is only called once all referenced required parameters have a value. Referenced optional parameters, e.g. `user` or `password`, are replaced with an empty string while empty, so the service must handle missing values. The endpoint is called every time a referenced parameter value changes.
 
 **Response formats**:
 

@@ -33,6 +33,7 @@ require (
 	github.com/evcc-io/optimizer v0.0.0-20261123163355-5998ea97e0ba
 	github.com/evcc-io/rct v0.3.0
 	github.com/fatih/structs v1.1.0
+	github.com/flynn/noise v1.1.0
 	github.com/getkin/kin-openapi v0.153.0
 	github.com/go-http-utils/etag v0.0.0-20161124023236-513ea8f21eb1
 	github.com/go-playground/validator/v10 v10.30.6
@@ -72,6 +73,7 @@ require (
 	github.com/mitchellh/go-homedir v1.1.0
 	github.com/modelcontextprotocol/go-sdk v1.8.0
 	github.com/muka/go-bluetooth v0.0.0-20240701044517-04c4f09c514e
+	github.com/mycontroller-org/esphome_api v1.4.0
 	github.com/nicholas-fedor/shoutrrr v0.25.0
 	github.com/nicksnyder/go-i18n/v2 v2.7.0
 	github.com/olekukonko/tablewriter v1.1.5

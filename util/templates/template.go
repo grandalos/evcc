@@ -31,6 +31,8 @@ type Template struct {
 	Discovery    Discovery      `json:"-"`          // local network discovery hints
 	Params       []Param        `json:",omitempty"`
 	Render       string         `json:"-"` // rendering template
+
+	PreserveParamOrder bool `json:"-"`
 }
 
 // UpdateParamWithDefaults adds default values to specific param name entries
@@ -67,6 +69,10 @@ func (t *Template) UpdateModbusParamsWithDefaults() error {
 }
 
 func (t *Template) SortRequiredParamsFirst() error {
+	if t.PreserveParamOrder {
+		return nil
+	}
+
 	slices.SortStableFunc(t.Params, func(a, b Param) int {
 		if a.Required && !b.Required {
 			return -1

@@ -325,6 +325,19 @@ func TestConfigHasCriticalPluginRendersTemplate(t *testing.T) {
 	}
 }
 
+func TestESPHomeTemplateConfigAuth(t *testing.T) {
+	req := configReq{
+		Properties: config.Properties{Type: typeTemplate},
+		Other: map[string]any{
+			"template": "esphome-native",
+			"usage":    "grid",
+			"host":     "esphome-meter.local",
+			"power":    "Net Power",
+		},
+	}
+	assert.False(t, configHasCriticalPlugin(templates.Meter, req))
+}
+
 func TestConfigHasCriticalPluginCustomYamlTemplate(t *testing.T) {
 	// custom yaml may override the type to template
 	y := "type: template\ntemplate: demo-charger\nstatus: " + strconv.Quote(injectedScript)

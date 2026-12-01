@@ -49,6 +49,18 @@ describe("createServiceEndpoints", () => {
     );
   });
 
+  it("passes the saved device ID with a masked ESPHome key", () => {
+    const endpoints = createServiceEndpoints([
+      buildParam("encryptionKey"),
+      buildParam("power", "esphome/entities?key={encryptionKey}&deviceId={deviceId}"),
+    ]);
+    const power = endpoints[0]!;
+    const request = new URL(power.url({ encryptionKey: "***", deviceId: 27 }), "https://evcc.test");
+    expect(request.searchParams.get("key")).toBe("***");
+    expect(request.searchParams.get("deviceId")).toBe("27");
+    expect(power.url({ deviceId: 0 })).toBe("esphome/entities?key=&deviceId=0");
+  });
+
   it("expands {modbus} for TCP/IP", () => {
     const params = [buildParam("param", "service?address=100&{modbus}")];
     const endpoints = createServiceEndpoints(params);

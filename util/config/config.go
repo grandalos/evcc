@@ -11,6 +11,9 @@ import (
 	"gorm.io/gorm"
 )
 
+// MaskedValue represents a stored configuration secret in forms and API requests.
+const MaskedValue = "***"
+
 // Config is the database mapping for device configurations
 // The device prefix ensures unique namespace
 //

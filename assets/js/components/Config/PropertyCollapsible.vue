@@ -57,6 +57,10 @@ export default {
 };
 </script>
 <style scoped>
+/* Allow an open suggestions list to extend over the following form actions. */
+.collapsible-wrapper.open > .collapsible-content:has([role="combobox"][aria-expanded="true"]) {
+	overflow: visible;
+}
 .icon {
 	transform: rotate(0deg);
 	transition: transform var(--evcc-transition-medium) ease;

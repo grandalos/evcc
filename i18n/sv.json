@@ -179,8 +179,9 @@
       "meterNone": "Ingen mätare",
       "meterSelectionHelpDedicatedMeter": "Lägg till en befintlig mätare i kretsen nedan.",
       "meterSelectionHelpGridMeter": "Anläggningens befintliga elnätsmätare används.",
-      "meterSelectionHelpNoMeter": "Den sammanlagda belastningen från alla laddpunkter används.",
+      "meterSelectionHelpNoMeter": "Utan mätare beräknas lasten som summan av alla tilldelade laddpunkter, värmare och delkretsar.",
       "meterSelectionLabel": "Val av mätare",
+      "meterSelectionWarningNoMeter": "Hushållets förbrukning ingår inte, vilket innebär att gränserna kan överskridas. Det rekommenderas starkt att använda en mätare för huvudkretsen.",
       "parentCircuit": "Överordnad krets",
       "template": "Krets",
       "titleAdd": "Lägg till krets",
@@ -1297,6 +1298,7 @@
       "overview": "Översikt",
       "pv": "Produktion",
       "title": "Energiflöde",
+      "totalConsumption": "Total förbrukning",
       "usage": "Användning",
       "withdrawal": "Uttag"
     },
